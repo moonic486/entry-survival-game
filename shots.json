@@ -1,5 +1,6 @@
 [
-  { "name": "1-start.jpg", "query": "?shot=start&seed=1" },
-  { "name": "2-play.jpg", "query": "?shot=play&seed=1" },
-  { "name": "3-end.jpg", "query": "?shot=end&seed=1" }
+  { "name": "1-cover-dusk-camp.jpg", "query": "?shot=cover&seed=7" },
+  { "name": "2-night-wolves.jpg", "query": "?shot=night&seed=7" },
+  { "name": "3-craft-menu.jpg", "query": "?shot=craft&seed=7" },
+  { "name": "4-wolf-attack.jpg", "query": "?shot=threat&seed=7" }
 ]
