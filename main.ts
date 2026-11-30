@@ -1,3 +1,12 @@
+// ---- header: what this program does, and how to run it ----
+// What it does: copies this directory's game/ (a static, offline browser game built from plain ES
+// modules) and screenshots/ into the output directory, then writes dossier.json there — the
+// summary of the entry that the scorer reads, built with the vendored make.fun library. If the
+// entry breaks the scorer's caps or rules, it prints every refusal on stderr and exits 1.
+// How to run it (Node 26, standard library only; nothing to install):
+//   MAKEFUN_OUTPUT_DIR=out node --experimental-strip-types main.ts
+// MAKEFUN_OUTPUT_DIR defaults to /output when it is unset.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -23,9 +32,17 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
-cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
-mkdirSync(join(out, 'screenshots'), { recursive: true });
-if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+copyTree(join(here, 'game'), join(out, 'game'));
+copyTree(join(here, 'screenshots'), join(out, 'screenshots'));
+
+/** Copies the tree at `src` to `dst`, recursively; a missing `src` leaves `dst` as an empty directory. */
+function copyTree(src: string, dst: string): void {
+  if (!existsSync(src)) {
+    mkdirSync(dst, { recursive: true });
+    return;
+  }
+  cpSync(src, dst, { recursive: true });
+}
 
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game

@@ -169,6 +169,7 @@ export function stageShot(game, name, seed = 7) {
       game.structures.campfires()[0].fuel = 55;
       seedFireflies(game, 8);
       frameCamera(game, sx, sy, 50, 10);
+      game.toast('Camp raised — fire lit before dusk', 'good', PERSIST);
       game.toast('Dusk — the wolves are waking', 'danger', PERSIST);
       break;
     }

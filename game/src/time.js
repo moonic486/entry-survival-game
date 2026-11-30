@@ -81,12 +81,9 @@ export class DayClock {
     return 0;
   }
 
-  /** The night number shown on the HUD: 1 during the first night, 0 before dusk. */
+  /** The number of the night this day leads into (or that is being lived through). */
   get nightNumber() {
-    if (this.phase.id === 'night') return this.day;
-    if (this.phase.id === 'dusk') return this.day;
-    if (this.phase.id === 'dawn') return Math.max(0, this.day - 1);
-    return Math.max(0, this.day - 1);
+    return this.day;
   }
 
   /** 0..1 through the whole day, for the HUD's arc marker. */
